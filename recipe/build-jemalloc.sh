@@ -14,7 +14,7 @@ if [[ ${target_platform} =~ linux.* ]]; then
   #  * With the old glibc version/headers, we also run into
   #    https://github.com/jemalloc/jemalloc/issues/1237
   EXTRA_CONFIGURE_ARGS=${EXTRA_CONFIGURE_ARGS:-}
-  if [[ "${target_platform}" == "linux-aarch64" ]]; then
+  if [[ "${target_platform}" == "linux-aarch64" || "${target_platform}" == "linux-ppc64le" ]]; then
     EXTRA_CONFIGURE_ARGS="${EXTRA_CONFIGURE_ARGS} --with-lg-page=16"
   fi
   ./configure --prefix=${PREFIX} \
