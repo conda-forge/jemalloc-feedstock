@@ -15,7 +15,7 @@ source:
     - export-mangled-syms.patch
 
 build:
-  number: 2
+  number: 3
   skip: win
 
 outputs:
