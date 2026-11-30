@@ -3,7 +3,7 @@ About jemalloc-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/jemalloc-feedstock/blob/main/LICENSE.txt)
 
-Home: http://jemalloc.net
+Home: http://jemalloc.net/
 
 Package license: BSD-2-Clause
 
@@ -238,6 +238,7 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@jeongseok-meta](https://github.com/jeongseok-meta/)
 * [@matthiasdiener](https://github.com/matthiasdiener/)
 * [@wesm](https://github.com/wesm/)
 * [@xhochy](https://github.com/xhochy/)
