@@ -14,7 +14,10 @@ if [[ ${target_platform} =~ linux.* ]]; then
   #  * With the old glibc version/headers, we also run into
   #    https://github.com/jemalloc/jemalloc/issues/1237
   EXTRA_CONFIGURE_ARGS=${EXTRA_CONFIGURE_ARGS:-}
-  if [[ "${target_platform}" == "linux-aarch64" ]]; then
+  # aarch64 and ppc64le kernels can use 64K pages, but these builds run under
+  # emulation with 4K pages, so configure would pick 4K and the library would
+  # fail with "Unsupported system page size" on 64K systems.
+  if [[ "${target_platform}" == "linux-aarch64" || "${target_platform}" == "linux-ppc64le" ]]; then
     EXTRA_CONFIGURE_ARGS="${EXTRA_CONFIGURE_ARGS} --with-lg-page=16"
   fi
   ./configure --prefix=${PREFIX} \
